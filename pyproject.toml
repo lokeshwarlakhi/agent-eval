@@ -2,7 +2,7 @@
 [project]
 name = "agent-eval"
 version = "0.1.0"
-description = "Reliablity and regression evaluation harness for enterprise tool-calling agents."
+description = "Reliability and regression evaluation harness for enterprise tool-calling agents."
 readme = "README.md"
 authors = [{ name = "lokeshwarlakhi", email = "lokeshwarlakhi@gmail.com" }]
 requires-python = ">=3.13"
