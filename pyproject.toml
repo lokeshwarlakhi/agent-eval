@@ -1,40 +1,44 @@
+# [project] (The Contract): Your package's name, version, description, runtime dependencies, and requires-python (the minimum Python version you promise to support).
 [project]
 name = "agent-eval"
 version = "0.1.0"
-description = "Add your description here"
+description = "Reliability and regression evaluation harness for enterprise tool-calling agents."
 readme = "README.md"
-authors = [
-    { name = "lokeshwarlakhi", email = "lokeshwarlakhi@gmail.com" }
-]
-requires-python = ">=3.12"
+authors = [{ name = "lokeshwarlakhi", email = "lokeshwarlakhi@gmail.com" }]
+requires-python = ">=3.13"
 dependencies = []
 
+# [build-system] (The Factory): Tells uv build which engine (uv_build, hatchling) zips your src/ folder into a wheel.
 [build-system]
 requires = ["uv_build>=0.13.9,<0.14.0"]
 build-backend = "uv_build"
 
+# [dependency-groups] (The Mechanic's Toolbox): Dev-only tools (ruff, ty, pytest, pre-commit) that end users never download.
 [dependency-groups]
-dev = [
-    "pre-commit>=4.7.0",
-    "pytest>=9.2.0",
-    "ruff>=0.17.6",
-    "ty>=1.0.0",
-]
+dev = ["pre-commit>=4.7.0", "pytest>=9.2.0", "ruff>=0.17.6", "ty>=1.0.0"]
 
+# =============================================================================================
+# [tool.<name>] (The Rulebooks): Settings for individual tools. Crucial rule: Every tool only reads its own block. ty reads [tool.ty] and completely ignores [tool.pyright].
 [tool.ruff]
 line-length = 88
-target-version = "py313" 
+target-version = "py313"
 
 [tool.ruff.lint]
-# Enable Pyflakes (`F`), pycodestyle (`E`), isort (`I`), bugbear (`B`), and pyupgrade (`UP`)
-select = ["E","W","F","I","B","UP"]
+# Enable Pyflakes (`F`), pycodestyle (`E`), isort (`I`), bugbear (`B`), pyupgrade (`UP`) , flake8-bandit("S") , ASYNC catches blocking calls (like time.sleep or sync requests)
+select = ["E", "W", "F", "I", "B", "UP", "S", "ASYNC"]
+ignore = ["E501"]                                      # Ignore line-too-long errors (handled by formatter)
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"] # Allow assert statements in pytest
+
 
 [tool.ruff.format]
 quote-style = "double"
 indent-style = "space"
 
-[tool.pyright]
-pythonVersion = "3.13"
-typeCheckingMode = "strict"
-venvPath = "."
-venv = ".venv"
+[tool.ty.environment]
+python-version = "3.13"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -q"

@@ -6,12 +6,14 @@ repos:
       - id: detect-private-key        # Blocks SSH / RSA / API private keys
       - id: check-merge-conflict      # Blocks leftover <<<<<<< markers
       - id: check-added-large-files   # Blocks huge accidental files (>500KB)
+      - id: no-commit-to-branch
+        args: [--branch, main] 
 
   # 2. Ruff linter & formatter (runs in milliseconds)
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.8.4
+    rev: v0.17.6
     hooks:
-      - id: ruff
+      - id: ruff-check
         args: [--fix]                 # Auto-fixes lint issues
       - id: ruff-format               # Auto-formats code
 
