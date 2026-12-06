@@ -1,0 +1,22 @@
+repos:
+  # 1. Basic Git hygiene + block accidentally staged private keys
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: detect-private-key        # Blocks SSH / RSA / API private keys
+      - id: check-merge-conflict      # Blocks leftover <<<<<<< markers
+      - id: check-added-large-files   # Blocks huge accidental files (>500KB)
+
+  # 2. Ruff linter & formatter (runs in milliseconds)
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.8.4
+    hooks:
+      - id: ruff
+        args: [--fix]                 # Auto-fixes lint issues
+      - id: ruff-format               # Auto-formats code
+
+  # 3. Deep secret scanner (catches AWS, OpenAI, GitHub, Azure tokens)
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.21.2
+    hooks:
+      - id: gitleaks
