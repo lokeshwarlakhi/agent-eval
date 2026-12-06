@@ -6,10 +6,15 @@ default:
 sync:
     uv sync --all-groups
 
-# Auto-fix lint issues and format code with Ruff
-lint:
+# Auto-fix and format code while developing (mutating)
+fmt:
     uv run ruff check --fix .
     uv run ruff format .
+
+# Verify lint and formatting without editing files (read-only, CI-safe)
+lint:
+    uv run ruff check .
+    uv run ruff format --check .
 
 # Run static type checking with ty
 typecheck:
@@ -19,5 +24,5 @@ typecheck:
 test:
     uv run pytest -v
 
-# Run the entire local quality gate in one shot
+# Full read-only quality gate
 check: lint typecheck test
